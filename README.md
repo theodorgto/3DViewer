@@ -66,6 +66,24 @@ Delete that directory to clear it. `MODEL_VIEWER_DISABLE_CACHE=1` bypasses
 caching; `MODEL_VIEWER_CACHE_DIR` overrides its location. For cache and CAD phase
 timings, set `MODEL_VIEWER_IMPORT_TRACE=1` before launching an import worker.
 
+## No Comments
+
+Code comments are banned. Make the code self-explanatory, record non-obvious
+decisions in `docs/adr`, and file issues for known shortcuts. Two ratchets
+enforce this; existing comments may stay but their count can only go down. The
+Cargo test covers Rust, PowerShell, TOML, CSS, and JSON; ESLint covers
+TypeScript and JavaScript. Vendored third-party code is excluded.
+
+```powershell
+.\scripts\cargo.ps1 test --test no_comments
+npm --prefix vscode-extension run lint
+```
+
+Rust allowances live in `comment-baseline.json`; tighten them after deleting
+comments with `COMMENT_RATCHET_UPDATE=1`. ESLint allowances live in
+`vscode-extension/eslint-suppressions.json`; tighten them with
+`npx eslint . --prune-suppressions`. Run `/delete-comment` to repeat the cleanup.
+
 ## Limitations And Licensing
 
 Read-only geometry viewing, not CAD editing or validated measurement. Textures,

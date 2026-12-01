@@ -30,6 +30,7 @@ winresource = "0.1"
 
 [dev-dependencies]
 glam_cad = { package = "glam", version = "0.24" }
+ra-ap-rustc_lexer = "0.186.0"
 
 [patch.crates-io]
 opencascade-sys = { path = "vendor/opencascade-sys" }
