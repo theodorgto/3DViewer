@@ -18,6 +18,9 @@
     "ui"
   ],
   "capabilities": {
+    "agentsWindow": {
+      "supported": true
+    },
     "untrustedWorkspaces": {
       "supported": false,
       "description": "Native CAD import requires a trusted workspace."
